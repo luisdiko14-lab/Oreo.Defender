@@ -20,6 +20,7 @@ Native Android security app built with Kotlin + Java.
 - Background scanning requires network connectivity (current online-mode scheduling gate).
 - Background scan result notifications when Android notification permission is granted.
 - User controls to enable or disable scheduled background scans.
+- A manual Run Background Scan Now action queues an immediate background worker run.
 - Least-privilege manifest: no broad file access, accessibility, overlay, VPN, package-wide visibility or device-admin permission requested.
 
 ## Background execution details
