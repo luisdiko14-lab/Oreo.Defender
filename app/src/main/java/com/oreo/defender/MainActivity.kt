@@ -33,7 +33,7 @@ class MainActivity : Activity() {
         scroll.addView(content)
         setContentView(scroll)
         text("OREO DEFENDER", 13, 0xFFBDBDBD.toInt(), true)
-        text("Your security,\\nunder control.", 32, 0xFFFFFFFF.toInt(), true)
+        text("Your security,\nunder control.", 32, 0xFFFFFFFF.toInt(), true)
         text("ANDROID SECURITY • VERSION 0.1.0", 11, 0xFF858585.toInt(), false)
 
         val shield = TextView(this).apply {
@@ -131,7 +131,7 @@ class MainActivity : Activity() {
             if (finding.sha256.isNotBlank()) text("SHA-256: ${finding.sha256}", 10, 0xFF777777.toInt(), false)
             val prefs = getSharedPreferences("scan_history", MODE_PRIVATE)
             val old = prefs.getString("items", "") ?: ""
-            prefs.edit().putString("items", ("${finding.status}: ${finding.displayName}\\n" + old).take(6000)).apply()
+            prefs.edit().putString("items", ("${finding.status}: ${finding.displayName}\n" + old).take(6000)).apply()
         }
         button("BACK TO DASHBOARD") { buildDashboard() }
     }
