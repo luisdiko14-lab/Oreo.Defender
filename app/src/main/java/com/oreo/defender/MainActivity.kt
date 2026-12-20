@@ -87,7 +87,15 @@ class MainActivity : Activity() {
         )
 
         button("SCAN SELECTED FILES") { openPicker() }
-        button("ENABLE DAILY BACKGROUND SCANS") { enableBackgroundScans() }\n        button("RUN BACKGROUND SCAN NOW") {\n            if (savedTargets().isEmpty()) status.text = "Select files first."\n            else { BackgroundScanScheduler.runNow(this); status.text = "Background scan queued." }\n        }
+        button("ENABLE DAILY BACKGROUND SCANS") { enableBackgroundScans() }
+        button("RUN BACKGROUND SCAN NOW") {
+            if (savedTargets().isEmpty()) {
+                status.text = "Select files first."
+            } else {
+                BackgroundScanScheduler.runNow(this)
+                status.text = "Background scan queued."
+            }
+        }
         button("DISABLE BACKGROUND SCANS") {
             BackgroundScanScheduler.disable(this)
             buildDashboard()
